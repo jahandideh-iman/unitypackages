@@ -12,3 +12,6 @@ First release of _Prototype Kit_.
 ### Added
 
 - `UiTheme` and `UiKit`: a theme asset and static builders for canvases, boxes, labels, 9-sliced panels and buttons.
+- `PlayLog`: a tester's play log with a session line per launch, and `AppHooks` for quitting and the clipboard.
+- `WindowMode`: borderless fullscreen at launch and a 16:9 window toggle.
+- `Hotkeys`: keys bound to actions through the Input System.
