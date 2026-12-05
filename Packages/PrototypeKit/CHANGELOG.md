@@ -17,3 +17,4 @@ First release of _Prototype Kit_.
 - `Hotkeys`: keys bound to actions through the Input System.
 - `SoundPlayer`: pooled one-shot clips, a music loop, and a remembered mute.
 - `ButtonFx`: hover and press scaling on unscaled time; `UiKit.Button` adds it and plays the theme's click sound.
+- `Tooltip`: a hover tooltip that sizes itself to its rich text, clears the sprite's 9-slice border and stays inside its layer.
