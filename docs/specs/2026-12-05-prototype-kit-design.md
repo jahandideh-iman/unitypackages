@@ -1,7 +1,7 @@
 # Prototype kit
 
 **Date:** 2026-12-05
-**Status:** Planned
+**Status:** Implemented
 
 ## 1. The problem
 
