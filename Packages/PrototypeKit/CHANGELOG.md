@@ -21,3 +21,6 @@ First release of _Prototype Kit_.
 - `QuitMenu` and `QuitMenuOptions`: "Leave the game?" over a click-blocking dimmer, with a **Copy play log** button for unwatched testers.
 - `TitleScreen` and `TitleScreenOptions`: a launch screen with an optional flickering portrait, the title, a tagline, and Start and Quit.
 - `Banner`: a panel that drops in from the top, holds and lifts away, sized to its text; never takes input.
+- `Juice`: `Punch`, `Shake`, `CountUp` and `Arc` coroutines that end in their exact rest state.
+- `PopText`: pooled floating labels that pop, rise and fade.
+- `VignetteSprite`: a soft edge-darkening sprite generated in code.
