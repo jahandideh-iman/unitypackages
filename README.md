@@ -22,6 +22,7 @@ kept in a separate namespace. Each package documents its own API in its `README.
 | [Object Pooling](Packages/ObjectPooling)                        | `com.arman.object-pooling`             | Acquire/release pooling, with Unity component pools.                |
 | [Package Basics](Packages/PackageBasics)                        | `com.arman.package-basics`             | Typed container, channel identities, bundled JSON.                  |
 | [Persistent Data Management](Packages/PersistentDataManagement) | `com.arman.persistent-data-management` | Save/load split into serializer, encoding and storage.              |
+| [Prototype Kit](Packages/PrototypeKit)                          | `com.arman.prototype-kit`              | Code-only uGUI frame for small polished prototypes.                 |
 | [Scene Management](Packages/Scene%20Management)                 | `com.arman.scene-management`           | Injectable scene loading and a per-scene initialiser.               |
 | [Service Locating](Packages/ServiceLocating)                    | `com.arman.service-locating`           | A service locator for wiring systems together.                      |
 | [Shop Management](Packages/ShopManagement)                      | `com.arman.shop-management`            | Storefront and purchase routing, payment-agnostic.                  |

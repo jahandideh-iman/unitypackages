@@ -47,7 +47,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.arman.unity-utilities": "0.2.0"
+        "com.arman.unity-utilities": "0.3.0"
       }
     },
     "com.arman.inventory-system": {
@@ -79,7 +79,16 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.arman.package-basics": "0.3.0"
+        "com.arman.package-basics": "0.4.0"
+      }
+    },
+    "com.arman.prototype-kit": {
+      "version": "file:PrototypeKit",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.inputsystem": "1.11.0"
       }
     },
     "com.arman.scene-management": {
@@ -119,7 +128,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.arman.package-basics": "0.3.0"
+        "com.arman.package-basics": "0.4.0"
       }
     },
     "com.cysharp.unitask": {
