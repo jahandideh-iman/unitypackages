@@ -196,7 +196,8 @@ from `PlayerSettings`.
 
 ### 5.15 Editor: `PixelArtImporter`
 
-An abstract `AssetPostprocessor`. A subclass names a `Folder` and, optionally, a 9-slice `Border(fileName)`
+An `AssetPostprocessor` whose base class does nothing (Unity instantiates every postprocessor type, so it
+cannot be abstract). A subclass names a `Folder` and, optionally, a 9-slice `Border(fileName)`
 (left, bottom, right, top in art pixels); every PNG under that folder imports as a point-filtered,
 uncompressed, mip-free single sprite with that border. `Version` lets a subclass force a re-import when
 its borders change.
@@ -247,7 +248,8 @@ The user delegated these calls; each is open to correction.
    fields.
 9. The banner auto-sizes to its text instead of the first prototype's two fixed heights.
 10. The window-mode switch is opt-in; the first prototype ran it on load.
-11. Sprite import is an abstract postprocessor a game subclasses with its folder and borders.
+11. Sprite import is a postprocessor a game subclasses with its folder and borders; the base is a
+    concrete no-op because Unity rejects an abstract one.
 12. The scene builder keeps only the generic scaffold (camera, event system, root components, build
     settings).
 13. `PopText` pools with `UnityEngine.Pool.ObjectPool` instead of depending on `com.arman.object-pooling`,
