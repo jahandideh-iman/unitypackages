@@ -53,7 +53,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             Assert.That(rt.anchorMax, Is.EqualTo(new Vector2(0.5f, 1)));
             Time.timeScale = 4;
 
-            banner.Show("Day 1 of 4");
+            banner.Show("Level 1 of 4");
             Assert.That(banner.IsShowing, Is.True);
             Assert.That(
                 rt.anchoredPosition.y - rt.sizeDelta.y / 2,
@@ -79,9 +79,9 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             var rt = (RectTransform)banner.transform;
             var text = banner.GetComponentInChildren<Text>();
 
-            banner.Show("Day 1 of 4");
+            banner.Show("Level 1 of 4");
             var oneLine = rt.sizeDelta.y;
-            banner.Show("Day 2 of 4\n<size=40>New curse in town</size>");
+            banner.Show("Level 2 of 4\n<size=40>Something new appears</size>");
             var twoLines = rt.sizeDelta.y;
 
             Assert.That(oneLine, Is.GreaterThanOrEqualTo(110));
@@ -93,11 +93,61 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             );
         }
 
+        // Some pixel fonts drop a last line that only just fits its rect (the tooltip pads for it);
+        // the banner's panel is already sized to its text, so the text is never clipped at all.
+        [Test]
+        public void Text_IsNeverClippedVertically()
+        {
+            var banner = Banner.Create(_canvas.transform);
+            var text = banner.GetComponentInChildren<Text>();
+
+            Assert.That(text.verticalOverflow, Is.EqualTo(VerticalWrapMode.Overflow));
+        }
+
+        [UnityTest]
+        public IEnumerator Show_NeverDropsALine_AtAnyUiScale()
+        {
+            var banner = Banner.Create(_canvas.transform);
+            var text = banner.GetComponentInChildren<Text>();
+            var scaler = _canvas.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            var texts = new[]
+            {
+                "Level 2\n<size=40>Something new appears</size>",
+                "Level 3\n<size=40>Two lines here</size>\n<size=40>and a third one</size>",
+                "A long single heading that has to wrap across more than one line of the banner",
+            };
+            foreach (
+                var uiScale in new[] { 0.3333f, 0.4f, 0.5f, 0.5625f, 0.667f, 0.75f, 1f, 1.333f, 2f }
+            )
+            {
+                scaler.scaleFactor = uiScale;
+                yield return null;
+                foreach (var s in texts)
+                {
+                    banner.Show(s);
+                    Canvas.ForceUpdateCanvases();
+                    var full = new TextGenerator();
+                    full.Populate(
+                        text.text,
+                        text.GetGenerationSettings(
+                            new Vector2(text.rectTransform.rect.width, 10000)
+                        )
+                    );
+                    Assert.That(
+                        text.cachedTextGenerator.characterCountVisible,
+                        Is.EqualTo(full.characterCountVisible),
+                        $"'{s}' at UI scale {uiScale}: a line is dropped"
+                    );
+                }
+            }
+        }
+
         [Test]
         public void NeverTakesInput()
         {
             var banner = Banner.Create(_canvas.transform);
-            banner.Show("Day 1 of 4");
+            banner.Show("Level 1 of 4");
 
             foreach (var graphic in banner.GetComponentsInChildren<Graphic>(true))
             {
@@ -136,7 +186,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             var banner = Banner.Create(_canvas.transform);
             Time.timeScale = 4;
 
-            banner.Show("Day 1 of 4", clip);
+            banner.Show("Level 1 of 4", clip);
             Assert.That(_played, Is.Empty, "the sound played before the banner landed");
             for (var end = Time.realtimeSinceStartup + 0.25f; Time.realtimeSinceStartup < end; )
             {

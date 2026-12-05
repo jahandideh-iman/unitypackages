@@ -32,6 +32,37 @@ namespace Arman.PrototypeKit.Tests.Editor
         }
 
         [Test]
+        public void ApplyPlayerSettings_WithNoNames_KeepsTheProjectsNames()
+        {
+            var company = PlayerSettings.companyName;
+            var product = PlayerSettings.productName;
+            var splash = PlayerSettings.SplashScreen.show;
+            try
+            {
+                PlayerSettings.companyName = "Kept Company";
+                PlayerSettings.productName = "Kept Product";
+
+                WindowsBuild.ApplyPlayerSettings(new WindowsBuildOptions { Development = true });
+
+                Assert.That(PlayerSettings.companyName, Is.EqualTo("Kept Company"));
+                Assert.That(PlayerSettings.productName, Is.EqualTo("Kept Product"));
+
+                WindowsBuild.ApplyPlayerSettings(
+                    new WindowsBuildOptions { CompanyName = "New Co", ProductName = "New Game" }
+                );
+
+                Assert.That(PlayerSettings.companyName, Is.EqualTo("New Co"));
+                Assert.That(PlayerSettings.productName, Is.EqualTo("New Game"));
+            }
+            finally
+            {
+                PlayerSettings.companyName = company;
+                PlayerSettings.productName = product;
+                PlayerSettings.SplashScreen.show = splash;
+            }
+        }
+
+        [Test]
         public void ToPlayerOptions_TargetsWindows64_IntoBuildsExeName_WithTheEnabledScenes()
         {
             var scenes = EditorBuildSettings.scenes;
@@ -45,11 +76,11 @@ namespace Arman.PrototypeKit.Tests.Editor
                 };
 
                 var player = WindowsBuild.ToPlayerOptions(
-                    new WindowsBuildOptions { ExeName = "Runesmith" }
+                    new WindowsBuildOptions { ExeName = "TestGame" }
                 );
 
                 Assert.That(player.target, Is.EqualTo(BuildTarget.StandaloneWindows64));
-                Assert.That(player.locationPathName, Is.EqualTo("Builds/Runesmith/Runesmith.exe"));
+                Assert.That(player.locationPathName, Is.EqualTo("Builds/TestGame/TestGame.exe"));
                 Assert.That(
                     player.scenes,
                     Is.EqualTo(new[] { "Assets/A.unity", "Assets/B.unity" })
@@ -136,17 +167,17 @@ namespace Arman.PrototypeKit.Tests.Editor
             var version = PlayerSettings.bundleVersion;
             try
             {
-                PlayerSettings.productName = "Cursed Rune-smith";
+                PlayerSettings.productName = "My Test-Game 2";
                 PlayerSettings.companyName = "Arman";
                 PlayerSettings.bundleVersion = "0.3";
 
                 var options = WindowsBuild.FromPlayerSettings();
 
-                Assert.That(options.ProductName, Is.EqualTo("Cursed Rune-smith"));
+                Assert.That(options.ProductName, Is.EqualTo("My Test-Game 2"));
                 Assert.That(options.CompanyName, Is.EqualTo("Arman"));
-                Assert.That(options.ExeName, Is.EqualTo("CursedRunesmith"));
-                Assert.That(options.OutputDirectory, Is.EqualTo("Builds/CursedRunesmith"));
-                Assert.That(options.ZipPath, Is.EqualTo("Builds/CursedRunesmith-v0.3.zip"));
+                Assert.That(options.ExeName, Is.EqualTo("MyTestGame2"));
+                Assert.That(options.OutputDirectory, Is.EqualTo("Builds/MyTestGame2"));
+                Assert.That(options.ZipPath, Is.EqualTo("Builds/MyTestGame2-v0.3.zip"));
                 Assert.That(options.Development, Is.False);
                 Assert.That(options.ShowSplash, Is.False);
             }

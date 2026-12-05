@@ -6,7 +6,7 @@ namespace Arman.PrototypeKit
 {
     /// <summary>
     /// A panel that drops in from above the top of the screen with a small overshoot, holds, and lifts
-    /// away, such as "Day 3 of 4". It grows to fit its text and never takes input.
+    /// away, such as "Level 3 of 4". It grows to fit its text and never takes input.
     /// </summary>
     public class Banner : MonoBehaviour
     {
@@ -48,6 +48,8 @@ namespace Arman.PrototypeKit
             );
             banner._text.supportRichText = true;
             banner._text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // The panel is sized to the text, so never clip it: some fonts drop a last line that only just fits.
+            banner._text.verticalOverflow = VerticalWrapMode.Overflow;
             foreach (var graphic in panel.GetComponentsInChildren<Graphic>(true))
             {
                 graphic.raycastTarget = false;

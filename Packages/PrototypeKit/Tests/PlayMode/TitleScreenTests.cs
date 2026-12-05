@@ -44,7 +44,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
         {
             var title = TitleScreen.Create(
                 _canvas.transform,
-                new TitleScreenOptions { Title = "Runesmith" }
+                new TitleScreenOptions { Title = "Test Game" }
             );
             Assert.That(title.IsShowing, Is.False, "the title starts hidden");
             UiKit.Box(_canvas.transform, "AddedLater", Vector2.zero, Vector2.one, Color.white);
@@ -74,7 +74,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
                 _canvas.transform,
                 new TitleScreenOptions
                 {
-                    Title = "Runesmith",
+                    Title = "Test Game",
                     StartLabel = "Light the forge",
                     OnStart = () => starts++,
                     OnQuit = () => quits++,
@@ -99,7 +99,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
         {
             var title = TitleScreen.Create(
                 _canvas.transform,
-                new TitleScreenOptions { Title = "Runesmith" }
+                new TitleScreenOptions { Title = "Test Game" }
             );
             title.Show();
 
@@ -119,7 +119,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
                 _canvas.transform,
                 new TitleScreenOptions
                 {
-                    Title = "Runesmith",
+                    Title = "Test Game",
                     Tagline = "Runes trigger their neighbours.",
                 }
             );
@@ -127,7 +127,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             var label = title
                 .GetComponentsInChildren<Text>(true)
                 .Single(t => t.name == "TitleLabel");
-            Assert.That(label.text, Is.EqualTo("Runesmith"));
+            Assert.That(label.text, Is.EqualTo("Test Game"));
             Assert.That(label.color, Is.EqualTo(Color.cyan));
             Assert.That(
                 title.GetComponentsInChildren<Text>(true).Select(t => t.text),
@@ -142,7 +142,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             var frames = Frames(3);
             var title = TitleScreen.Create(
                 _canvas.transform,
-                new TitleScreenOptions { Title = "Runesmith", PortraitFrames = frames }
+                new TitleScreenOptions { Title = "Test Game", PortraitFrames = frames }
             );
             var portrait = title.Portrait!;
             Assert.That(portrait, Is.Not.Null);
@@ -182,7 +182,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
         {
             var title = TitleScreen.Create(
                 _canvas.transform,
-                new TitleScreenOptions { Title = "Runesmith" }
+                new TitleScreenOptions { Title = "Test Game" }
             );
 
             Assert.That(title.Portrait, Is.Null);

@@ -170,7 +170,8 @@ Unity.exe -batchmode -quit -projectPath . \
 ```
 
 Add `-development` for a development build. A failed build exits with code 1. For other settings,
-call `WindowsBuild.Build(new WindowsBuildOptions { ... })` from the game's own editor code.
+call `WindowsBuild.Build(new WindowsBuildOptions { ... })` from the game's own editor code. Names left
+empty keep the project's, so the testers' play-log folder never moves.
 
 ## Things to know
 

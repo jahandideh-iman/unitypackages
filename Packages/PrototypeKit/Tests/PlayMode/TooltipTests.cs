@@ -10,9 +10,9 @@ namespace Arman.PrototypeKit.Tests.PlayMode
     {
         private static readonly string[] Texts =
         {
-            "Ring",
+            "Item",
             "<size=36>Rusty Lantern</size>\nWorth ~12   Price 14",
-            "<size=36>A Very Long Name Indeed</size>\nWorth ~120   Price 999   Rot 3\nA curse that goes on for quite a while and wraps onto a further line.",
+            "<size=36>A Very Long Name Indeed</size>\nValue ~120   Cost 999   Wear 3\nA description that goes on for quite a while and wraps onto a further line.",
             "<size=36>Heading</size>\none\ntwo\nthree\nfour\nfive words on this line to wrap if it must at some width",
             "Wmmmmmmmmmmmmmmmmmmmm WWWWWWWWWWWWWWWWWWWW iiiiiiiiiiiiiiiii lllllllll MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
         };
@@ -135,7 +135,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
         {
             var tip = Tooltip.Create(_layer);
 
-            tip.Show("Ring", new Vector2(100, -200));
+            tip.Show("Item", new Vector2(100, -200));
 
             var rt = (RectTransform)tip.transform;
             Assert.That(rt.anchoredPosition.x, Is.EqualTo(100));
@@ -205,7 +205,7 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             Assert.That(tip.IsShowing, Is.False);
             UiKit.Box(_layer, "Later", Vector2.zero, Vector2.one, Color.white);
 
-            tip.Show("Ring", Vector2.zero);
+            tip.Show("Item", Vector2.zero);
 
             Assert.That(tip.IsShowing, Is.True);
             Assert.That(tip.transform.GetSiblingIndex(), Is.EqualTo(_layer.childCount - 1));

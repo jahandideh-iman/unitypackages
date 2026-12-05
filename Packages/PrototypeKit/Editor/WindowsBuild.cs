@@ -11,7 +11,10 @@ namespace Arman.PrototypeKit.Editor
     /// <summary>What <see cref="WindowsBuild.Build"/> makes, and where.</summary>
     public class WindowsBuildOptions
     {
+        /// <summary>Written into the player settings; empty keeps the project's.</summary>
         public string ProductName { get; set; } = "";
+
+        /// <summary>Written into the player settings; empty keeps the project's.</summary>
         public string CompanyName { get; set; } = "";
 
         /// <summary>The exe's name, without ".exe".</summary>
@@ -45,10 +48,7 @@ namespace Arman.PrototypeKit.Editor
         /// </summary>
         public static BuildReport? Build(WindowsBuildOptions options)
         {
-            // The play log lands in AppData/LocalLow/<company>/<product>/, so these name its folder.
-            PlayerSettings.companyName = options.CompanyName;
-            PlayerSettings.productName = options.ProductName;
-            PlayerSettings.SplashScreen.show = options.ShowSplash;
+            ApplyPlayerSettings(options);
             var player = ToPlayerOptions(options);
             var report = BuildPipeline.BuildPlayer(player);
             if (report.summary.result != BuildResult.Succeeded)
@@ -72,6 +72,24 @@ namespace Arman.PrototypeKit.Editor
                     + (options.ZipPath != null ? ", zipped to " + options.ZipPath : "")
             );
             return report;
+        }
+
+        /// <summary>Writes the options' non-empty company and product names and the splash setting into the player settings.</summary>
+        public static void ApplyPlayerSettings(WindowsBuildOptions options)
+        {
+            // The play log lands in AppData/LocalLow/<company>/<product>/, so these name its folder.
+            // An empty name keeps the project's, so a build never moves the testers' log folder.
+            if (options.CompanyName.Length > 0)
+            {
+                PlayerSettings.companyName = options.CompanyName;
+            }
+
+            if (options.ProductName.Length > 0)
+            {
+                PlayerSettings.productName = options.ProductName;
+            }
+
+            PlayerSettings.SplashScreen.show = options.ShowSplash;
         }
 
         public static BuildPlayerOptions ToPlayerOptions(WindowsBuildOptions options)

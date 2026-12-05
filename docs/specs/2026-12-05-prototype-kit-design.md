@@ -185,14 +185,16 @@ fixture a game writes around it and the `-runTests -testPlatform PlayMode -testF
 ### 5.14 Editor: `WindowsBuild`
 
 `WindowsBuild.Build(options)` builds a 64-bit Windows player and returns the report. `WindowsBuildOptions`
-has `ProductName` and `CompanyName` (applied to `PlayerSettings`, which also places the play log),
+has `ProductName` and `CompanyName` (applied to `PlayerSettings`, which also places the play log; empty
+keeps the project's, so a build never moves the log folder),
 `ExeName`, `OutputDirectory` (default `Builds/<ExeName>`), `Scenes` (default: the enabled build
 scenes), `ExtraFiles` (copied next to the exe — a credits file, a font licence), `ZipPath` (null for
 no zip), `Development`, and `ShowSplash` (default off: the game opens on its own title). After a
 successful build it copies the extra files and zips the output folder, replacing an old zip. A
 failure logs an error and, in batchmode, exits with code 1. `WindowsBuild.BuildFromCommandLine` is an
-`-executeMethod` entry that builds `Builds/<product>/<product>.exe` and `Builds/<product>-<version>.zip`
-from `PlayerSettings`.
+`-executeMethod` entry that builds `Builds/<Exe>/<Exe>.exe` and `Builds/<Exe>-v<version>.zip` from
+`PlayerSettings`, where `<Exe>` is the product name's letters and digits; `-development` makes a
+development build, and a `CREDITS.txt` in the project root ships beside the exe.
 
 ### 5.15 Editor: `PixelArtImporter`
 
