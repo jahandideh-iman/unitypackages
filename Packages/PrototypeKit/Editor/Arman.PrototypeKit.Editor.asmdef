@@ -1,0 +1,14 @@
+{
+    "name": "Arman.PrototypeKit.Editor",
+    "rootNamespace": "Arman.PrototypeKit.Editor",
+    "references": ["Arman.PrototypeKit", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
