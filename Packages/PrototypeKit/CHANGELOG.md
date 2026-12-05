@@ -25,3 +25,6 @@ First release of _Prototype Kit_.
 - `PopText`: pooled floating labels that pop, rise and fade.
 - `VignetteSprite`: a soft edge-darkening sprite generated in code.
 - `UiCapture`: renders a canvas to a PNG, also in batchmode, and reads the output folder from `CAPOUT`.
+- `WindowsBuild` and `WindowsBuildOptions` (editor): a Windows 64-bit tester build with extra files and a zip, from a menu item or the command line.
+- `PixelArtImporter` (editor): subclass it to import a folder as point-filtered sprites with 9-slice borders.
+- `SceneScaffold` (editor): builds a game's one scene from code (camera, event system, root) and makes it the build scene.
