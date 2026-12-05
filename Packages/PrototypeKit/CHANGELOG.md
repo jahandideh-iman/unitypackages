@@ -24,3 +24,4 @@ First release of _Prototype Kit_.
 - `Juice`: `Punch`, `Shake`, `CountUp` and `Arc` coroutines that end in their exact rest state.
 - `PopText`: pooled floating labels that pop, rise and fade.
 - `VignetteSprite`: a soft edge-darkening sprite generated in code.
+- `UiCapture`: renders a canvas to a PNG, also in batchmode, and reads the output folder from `CAPOUT`.
