@@ -1,8 +1,12 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.TestTools;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
@@ -198,6 +202,81 @@ namespace Arman.PrototypeKit.Tests.PlayMode
             Assert.That(rt.anchorMax, Is.EqualTo(Vector2.one));
             Assert.That(rt.sizeDelta, Is.EqualTo(Vector2.zero));
             Assert.That(dimmer.color, Is.EqualTo(UiKit.Theme.OverlayColor));
+        }
+
+        // Draw order: canvases by sorting order, then graphics by depth inside their canvas.
+        private static (int order, int depth) DrawKey(Graphic g) =>
+            (g.canvas.sortingOrder, g.depth);
+
+        private static bool DrawsAbove((int order, int depth) a, (int order, int depth) b) =>
+            a.order > b.order || (a.order == b.order && a.depth > b.depth);
+
+        [UnityTest]
+        public IEnumerator ABannerShownAfterTheMenu_DrawsUnderIt()
+        {
+            var menu = Create();
+            var banner = Banner.Create(_canvas.transform);
+            menu.Show();
+
+            banner.Show("Shown while the menu is open");
+            yield return null; // depths are assigned when the canvases render
+            Assert.That(banner.IsShowing && menu.IsOpen, Is.True);
+
+            var lowestMenu = menu.GetComponentsInChildren<Graphic>()
+                .Select(DrawKey)
+                .OrderBy(k => k.order)
+                .ThenBy(k => k.depth)
+                .First();
+            foreach (var graphic in banner.GetComponentsInChildren<Graphic>())
+            {
+                Assert.That(
+                    DrawsAbove(DrawKey(graphic), lowestMenu),
+                    Is.False,
+                    graphic.name + " draws over the quit menu"
+                );
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ACanvasWithAHigherSortingOrder_GetsNoClickThroughTheDimmer()
+        {
+            var events = new GameObject("Events", typeof(EventSystem));
+            var top = UiKit.CreateCanvas("TopCanvas", 100);
+            try
+            {
+                var target = UiKit.Box(
+                    top.transform,
+                    "Clickable",
+                    Vector2.zero,
+                    Vector2.zero,
+                    Color.white
+                );
+                UiKit.Stretch(target.rectTransform);
+                var menu = Create();
+                menu.Show();
+                yield return null; // the raycasters skip graphics that have not rendered yet
+
+                var hits = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(
+                    new PointerEventData(EventSystem.current)
+                    {
+                        position = new Vector2(Screen.width / 2f, Screen.height / 2f),
+                    },
+                    hits
+                );
+
+                Assert.That(hits, Is.Not.Empty);
+                Assert.That(
+                    hits[0].gameObject.transform.IsChildOf(menu.transform),
+                    Is.True,
+                    "the click reached " + hits[0].gameObject.name
+                );
+            }
+            finally
+            {
+                Object.DestroyImmediate(top.gameObject);
+                Object.DestroyImmediate(events);
+            }
         }
     }
 }

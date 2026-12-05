@@ -29,6 +29,12 @@ namespace Arman.PrototypeKit
         private Text _subtitle = null!;
         private Text _copyLabel = null!;
 
+        /// <summary>
+        /// The menu's own canvas sorts here, above any other canvas, so nothing shown later draws over it
+        /// or takes a click through the dimmer.
+        /// </summary>
+        public const int SortingOrder = 30000;
+
         public bool IsOpen => gameObject.activeSelf;
 
         /// <summary>Builds the closed menu under <paramref name="parent"/>; Quit game calls <paramref name="onQuit"/>.</summary>
@@ -47,6 +53,10 @@ namespace Arman.PrototypeKit
                 theme.OverlayColor
             );
             UiKit.Stretch(dimmer.rectTransform);
+            var canvas = dimmer.gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = SortingOrder;
+            dimmer.gameObject.AddComponent<GraphicRaycaster>();
             var menu = dimmer.gameObject.AddComponent<QuitMenu>();
             menu._options = options ?? new QuitMenuOptions();
             var o = menu._options;
@@ -95,7 +105,7 @@ namespace Arman.PrototypeKit
             return menu;
         }
 
-        /// <summary>Opens the menu over every sibling, with a fresh copy label and subtitle.</summary>
+        /// <summary>Opens the menu over everything, with a fresh copy label and subtitle.</summary>
         public void Show()
         {
             _copyLabel.text = _options.CopyLog;

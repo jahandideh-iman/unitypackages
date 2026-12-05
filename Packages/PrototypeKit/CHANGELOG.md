@@ -18,7 +18,7 @@ First release of _Prototype Kit_.
 - `SoundPlayer`: pooled one-shot clips, a music loop, and a remembered mute.
 - `ButtonFx`: hover and press scaling on unscaled time; `UiKit.Button` adds it and plays the theme's click sound.
 - `Tooltip`: a hover tooltip that sizes itself to its rich text, clears the sprite's 9-slice border and stays inside its layer.
-- `QuitMenu` and `QuitMenuOptions`: "Leave the game?" over a click-blocking dimmer, with a **Copy play log** button for unwatched testers.
+- `QuitMenu` and `QuitMenuOptions`: "Leave the game?" over a click-blocking dimmer, on its own canvas above every other, with a **Copy play log** button for unwatched testers.
 - `TitleScreen` and `TitleScreenOptions`: a launch screen with an optional flickering portrait, the title, a tagline, and Start and Quit.
 - `Banner`: a panel that drops in from the top, holds and lifts away, sized to its text; never takes input.
 - `Juice`: `Punch`, `Shake`, `CountUp` and `Arc` coroutines that end in their exact rest state.

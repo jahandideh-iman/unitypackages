@@ -184,6 +184,9 @@ empty keep the project's, so the testers' play-log folder never moves.
   scaled time and freeze while `Time.timeScale` is 0; `ButtonFx` runs on unscaled time.
 - **Sizes are in canvas units at 1920×1080.** `Tooltip.Show` and `PopText.Pop` take points in their
   layer's space; give them a layer sized to `UiKit.ReferenceResolution`.
+- **The quit menu sits above everything.** It has its own canvas at sorting order
+  `QuitMenu.SortingOrder` (30000), so a banner shown later or another canvas never draws over it or
+  takes a click through its dimmer.
 - **Nothing owns Esc.** Bind keys yourself with `Hotkeys`, as in the example.
 - **Stop a running `Shake` before starting another,** or the second one takes the jolted position as
   home. `StopCoroutine` skips its restore, so reset the position yourself after stopping it.
