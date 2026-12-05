@@ -173,6 +173,9 @@ namespace Arman.PrototypeKit
             if (fx)
             {
                 button.gameObject.AddComponent<ButtonFx>();
+                button.onClick.AddListener(() =>
+                    SoundPlayer.Play(Theme.ClickSound, 1, Theme.ClickVolume)
+                );
             }
 
             return button;

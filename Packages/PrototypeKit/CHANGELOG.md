@@ -15,3 +15,5 @@ First release of _Prototype Kit_.
 - `PlayLog`: a tester's play log with a session line per launch, and `AppHooks` for quitting and the clipboard.
 - `WindowMode`: borderless fullscreen at launch and a 16:9 window toggle.
 - `Hotkeys`: keys bound to actions through the Input System.
+- `SoundPlayer`: pooled one-shot clips, a music loop, and a remembered mute.
+- `ButtonFx`: hover and press scaling on unscaled time; `UiKit.Button` adds it and plays the theme's click sound.
