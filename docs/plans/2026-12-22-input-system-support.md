@@ -1,6 +1,6 @@
 # Input System Support Implementation Plan
 
-**Status:** Planned
+**Status:** Implemented
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -79,15 +79,7 @@ Add the asmdef entries above to the test asmdef, and also reference `Unity.Input
 
 Wrap the whole of `BackButtonTests.cs` in `#if ARMAN_INPUT_SYSTEM`, so the legacy check in Task 3 can compile without the package. Build the manager as `UIManagerTests.SetUp` does.
 
-Every test needs this around it, because the runner can pass a test whose `Update` threw:
-
-```csharp
-private readonly InputTestFixture _input = new();
-private int _exceptions;
-
-// SetUp:    _input.Setup(); _exceptions = 0; Application.logMessageReceived += CountExceptions;
-// TearDown: CleanUpScene(); unsubscribe; _input.TearDown(); Assert.That(_exceptions, Is.Zero);
-```
+Call `Setup` and `TearDown` of an `InputTestFixture` field around every test. The test runner fails a test when `Update` logs an exception.
 
 Each test is a `[UnityTest]`. Press with `_input.Press(keyboard.escapeKey)`, then `yield return null` three times. Where a keyboard is needed, add it with `InputSystem.AddDevice<Keyboard>()`. The windows count their `OnBackButtonPressed` calls in `BackCount`.
 
@@ -103,7 +95,7 @@ Each test is a `[UnityTest]`. Press with `_input.Press(keyboard.escapeKey)`, the
 
 - [ ] **Step 4: Run the UI Management tests and see the new ones fail**
 
-Expected: exit `8`. Every new test fails, on its own assertion, the exception count or an "Unhandled log message", with `You are trying to read Input using the UnityEngine.Input class`.
+Expected: exit `8`. Every new test fails with an "Unhandled log message": `You are trying to read Input using the UnityEngine.Input class`.
 
 - [ ] **Step 5: Write `BackButton` and use it**
 
@@ -169,7 +161,7 @@ Model it on `Arman.PrototypeKit.Tests.PlayMode.asmdef`. It references `Arman.Dev
 
 - [ ] **Step 2: Write the failing tests**
 
-Use the same exception counting as Task 1, written out again here because packages do not share test code. Build the panel on an inactive GameObject, give it a `ToolsPanel` canvas, then activate it. The commands under test are:
+Use an `InputTestFixture` as in Task 1. Build the panel on an inactive GameObject, give it a `ToolsPanel` canvas, then activate it. The commands under test are:
 
 ```csharp
 public class TestOptions : DevelopmentOptionsDefinition
@@ -235,7 +227,11 @@ Expected: exit `8`. The shortcut tests fail on the missing error log or on `You 
 
 Expected: exit `0`, every test in `ShortCutTests` passed.
 
-- [ ] **Step 7: Update the README and changelog**
+- [ ] **Step 7: Stop listening to the log when the panel is destroyed**
+
+The panel subscribes to `Application.logMessageReceived` and never unsubscribes. A destroyed panel goes on invoking `OnErrorDetected`; when that is null, as in a panel built from code, it throws inside the log event and hides later messages from every other listener, the test runner included. Give the test panel an `OnErrorDetected`, add `ADestroyedPanel_StopsListeningForErrors`, and unsubscribe in `OnDestroy`. Commit separately, with a `### Fixed` changelog bullet: `fix(development-console): stop listening to the log when the panel is destroyed`
+
+- [ ] **Step 8: Update the README and changelog**
 
 In the README's "Shortcuts are polled" item, replace "via the legacy `Input` class" with "through the Input System when it is the project's only input handling, and through the legacy `Input` class otherwise". Replace its last sentence with: "With the Input System, a `KeyCode` that has no keyboard key, such as a mouse button, logs an error and its shortcut is skipped, and letters follow their position on a US keyboard."
 
@@ -247,7 +243,7 @@ Changelog, under a new `## [Unreleased]`:
 - Support for projects that use only the Input System: `[ShortCut]` combinations are read through it when it is the project's only input handling. A `KeyCode` it has no key for logs an error, and that shortcut is skipped. The Input System package stays optional, and other projects keep using the legacy `Input` class.
 ```
 
-- [ ] **Step 8: Format and commit**
+- [ ] **Step 9: Format and commit**
 
 `feat(development-console): read shortcuts through the Input System when it is the only input`
 

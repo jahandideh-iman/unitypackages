@@ -1,7 +1,7 @@
 # Input System support in UI Management and Development Console
 
 **Date:** 2026-12-22
-**Status:** Planned
+**Status:** Implemented
 
 ## 1. The problem
 
@@ -16,6 +16,7 @@ In scope:
 - Back and shortcuts work with the Input System only.
 - Legacy projects keep today's behaviour and need no new package.
 - Back pressed before `SetMainWindow` does nothing. Today it throws from an empty window stack.
+- A destroyed `DevelopmentConsolePanel` stops listening to Unity's log. Today it stays subscribed, and one built from code, with no `OnErrorDetected`, then throws there and hides later messages from other listeners.
 
 Out of scope:
 
@@ -48,6 +49,5 @@ Tried in a throwaway project on Unity 6000.5.10f1 before this was written:
 - The unchanged packages throw as described in section 1.
 - With the change and the Input System only, Back and a two-key shortcut each fire once per press. Nothing throws with no keyboard. A keyboard that appears together with the key press still delivers it.
 - With legacy input and no Input System package, both packages compile and the existing UI Management tests pass.
-- Unity's test runner does not reliably fail a test when `Update` throws, so the tests count exceptions themselves.
 
 No phone was involved. The cold-start case has to be checked on a device in the first game that uses the release.
