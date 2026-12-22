@@ -1,4 +1,4 @@
-#if ARMAN_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER && ARMAN_INPUT_SYSTEM
 using System.Collections;
 using System.Reflection;
 using System.Threading;
@@ -22,27 +22,7 @@ namespace Arman.UIManagement.Tests
         public void SetUp()
         {
             _input.Setup();
-            CreateGameObject(
-                "UIManager",
-                go =>
-                {
-                    Panel backgroundPanel = null!;
-                    go.Child(
-                        "PopupBackgroundPanel",
-                        child =>
-                            child
-                                .AddComponent<Panel>(preAwake: panel =>
-                                    SetField(panel, "BackgroundImage", child.AddComponent<Image>())
-                                )
-                                .Out(out backgroundPanel)
-                    );
-                    go.AddComponent<UIManager>(preAwake: manager =>
-                            SetField(manager, "PopupBackgroundPanel", backgroundPanel)
-                        )
-                        .Out(out _manager);
-                }
-            );
-            _manager.Init();
+            _manager = CreateManager<UIManager>();
         }
 
         [TearDown]
@@ -154,11 +134,70 @@ namespace Arman.UIManagement.Tests
             Assert.That(Keyboard.current, Is.Null);
         }
 
+        [UnityTest]
+        public IEnumerator Back_InASubclassWithItsOwnOnEnable_StillWorks()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            _manager = CreateManager<ManagerWithOnEnable>();
+            var main = SetMainWindow();
+            yield return null;
+
+            _input.Press(keyboard.escapeKey);
+            yield return Frames();
+
+            Assert.That(main.BackCount, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator Back_WhenInputUpdatesLessOftenThanFrames_IsReadOnce()
+        {
+            // Stands in for input processed in FixedUpdate, whose timing a test cannot control.
+            InputSystem.settings.updateMode = InputSettings.UpdateMode.ProcessEventsManually;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var main = SetMainWindow();
+            yield return null;
+            InputSystem.Update();
+
+            _input.Press(keyboard.escapeKey);
+            InputSystem.Update();
+            yield return Frames();
+
+            Assert.That(main.BackCount, Is.EqualTo(1));
+        }
+
         private static IEnumerator Frames()
         {
             yield return null;
             yield return null;
             yield return null;
+        }
+
+        private static T CreateManager<T>()
+            where T : UIManager
+        {
+            T manager = null!;
+            CreateGameObject(
+                "UIManager",
+                go =>
+                {
+                    Panel backgroundPanel = null!;
+                    go.Child(
+                        "PopupBackgroundPanel",
+                        child =>
+                            child
+                                .AddComponent<Panel>(preAwake: panel =>
+                                    SetField(panel, "BackgroundImage", child.AddComponent<Image>())
+                                )
+                                .Out(out backgroundPanel)
+                    );
+                    go.AddComponent<T>(preAwake: created =>
+                            SetField(created, "PopupBackgroundPanel", backgroundPanel)
+                        )
+                        .Out(out manager);
+                }
+            );
+            manager.Init();
+            return manager;
         }
 
         private BackCountingWindow SetMainWindow()
@@ -182,6 +221,11 @@ namespace Arman.UIManagement.Tests
                 field = type.GetField(name, flags);
             Assert.That(field, Is.Not.Null, $"{target.GetType().Name} has no field '{name}'");
             field!.SetValue(target, value);
+        }
+
+        private class ManagerWithOnEnable : UIManager
+        {
+            private void OnEnable() { }
         }
 
         private class BackCountingWindow : Window

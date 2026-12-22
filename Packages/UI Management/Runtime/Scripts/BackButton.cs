@@ -26,14 +26,22 @@ namespace Arman.UIManagement
             "<Keyboard>/escape"
         );
 
+        // Not the action's WasPressedThisFrame: that stays true for several frames when the project
+        // processes input less often than it renders.
+        private bool _wasPressed;
+
         public BackButton()
         {
+            _action.performed += _ => _wasPressed = true;
             _action.Enable();
         }
 
-        public bool WasPressedThisFrame()
+        /// <summary>Whether it was pressed since the last call. Call it once every frame.</summary>
+        public bool ConsumePress()
         {
-            return _action.WasPressedThisFrame();
+            var wasPressed = _wasPressed;
+            _wasPressed = false;
+            return wasPressed;
         }
 
         public void Dispose()
@@ -42,7 +50,7 @@ namespace Arman.UIManagement
             _action.Dispose();
         }
 #else
-        public bool WasPressedThisFrame()
+        public bool ConsumePress()
         {
             return Input.GetKeyDown(KeyCode.Escape);
         }
