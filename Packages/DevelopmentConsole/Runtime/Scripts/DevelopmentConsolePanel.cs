@@ -47,6 +47,11 @@ namespace Arman.DevelopmentConsole
             Init();
         }
 
+        private void OnDestroy()
+        {
+            Application.logMessageReceived -= CheckForErros;
+        }
+
         public void Init()
         {
             //ServiceLocator.Find<ConfigurationManager>().Configure(this);

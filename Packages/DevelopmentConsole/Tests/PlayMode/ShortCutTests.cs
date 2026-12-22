@@ -105,6 +105,19 @@ namespace Arman.DevelopmentConsole.Tests
             LogAssert.NoUnexpectedReceived();
         }
 
+        [Test]
+        public void ADestroyedPanel_StopsListeningForErrors()
+        {
+            var errors = 0;
+            CreateConsole().OnErrorDetected.AddListener(() => errors++);
+
+            Object.DestroyImmediate(_console);
+            LogAssert.Expect(LogType.Error, "after the panel is gone");
+            Debug.LogError("after the panel is gone");
+
+            Assert.That(errors, Is.Zero);
+        }
+
         [TestCase(KeyCode.A, Key.A)]
         [TestCase(KeyCode.F1, Key.F1)]
         [TestCase(KeyCode.Space, Key.Space)]
