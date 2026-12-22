@@ -1,0 +1,16 @@
+{
+  "name": "com.arman.prototype-kit",
+  "displayName": "Prototype Kit",
+  "version": "0.1.0",
+  "license": "MIT",
+  "unity": "6000.0",
+  "description": "Code-only uGUI frame for small polished game prototypes: themed UI builders, auto-sizing tooltip, quit menu that copies a tester play log, title screen, banner, button feedback, sound player, hotkeys, window mode, juice, batchmode screenshots, and Windows build and zip.",
+  "author": {
+    "name": "Iman Jahandideh",
+    "email": "jahandidehk.iman@gmail.com"
+  },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.inputsystem": "1.11.0"
+  }
+}

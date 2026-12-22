@@ -9,8 +9,24 @@ namespace Arman.DevelopmentConsole
 {
     public static class ReflectionUtilities
     {
+        // Scanning every type of every loaded assembly takes about 100 ms in the Editor, and the
+        // answer only changes when an assembly is loaded.
+        private static readonly Dictionary<(Type, bool), List<Type>> _foundTypes =
+            new Dictionary<(Type, bool), List<Type>>();
+        private static int _scannedAssemblyCount;
+
         public static List<Type> FindTypesOf(Type type, bool considerAbstracts)
         {
+            int assemblyCount = AppDomain.CurrentDomain.GetAssemblies().Length;
+            if (assemblyCount != _scannedAssemblyCount)
+            {
+                _foundTypes.Clear();
+                _scannedAssemblyCount = assemblyCount;
+            }
+
+            if (_foundTypes.TryGetValue((type, considerAbstracts), out var foundTypes))
+                return new List<Type>(foundTypes);
+
             //var allTypes = new List<Type>();
             //foreach(var assembly in CompilationPipeline.GetAssemblies())
             //{
@@ -32,6 +48,7 @@ namespace Arman.DevelopmentConsole
                 }
             }
 
+            _foundTypes[(type, considerAbstracts)] = new List<Type>(targetTypes);
             return targetTypes;
         }
 

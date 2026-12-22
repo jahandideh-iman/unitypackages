@@ -5,6 +5,12 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-22
+
+### Changed
+
+- `ReflectionUtilities.FindTypesOf` remembers its result until another assembly is loaded, so a second `DevelopmentConsolePanel` in the same session no longer scans every loaded type again (about 100 ms in the Editor). Each call still returns its own list.
+
 ## [0.3.0] - 2026-11-01
 
 ### Fixed

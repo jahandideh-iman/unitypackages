@@ -93,6 +93,7 @@ Assemblies are named `Arman.<PackageName>[.<Layer>]`. Be aware the existing nami
 | `PackageBasics`            | `com.arman.package-basics`             | —                                |
 | `PackageTemplate`          | `com.arman.package-template`           | — _(private, never published)_   |
 | `PersistentDataManagement` | `com.arman.persistent-data-management` | package-basics                   |
+| `PrototypeKit`             | `com.arman.prototype-kit`              | —                                |
 | `Scene Management`         | `com.arman.scene-management`           | —                                |
 | `ServiceLocating`          | `com.arman.service-locating`           | —                                |
 | `ShopManagement`           | `com.arman.shop-management`            | —                                |
