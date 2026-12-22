@@ -90,6 +90,18 @@ namespace Arman.DevelopmentConsole
                 var attributes = method.GetCustomAttributes(typeof(ShortCutAttribute), false);
                 var attribute = (attributes[0] as ShortCutAttribute);
 
+                var unsupported = attribute
+                    .KeyCodes.Where(key => !ShortCutKeyboard.IsSupported(key))
+                    .ToList();
+                if (unsupported.Count > 0)
+                {
+                    Debug.LogError(
+                        $"Shortcut of {method.Name} in {method.DeclaringType} is skipped: "
+                            + $"the Input System has no key for KeyCode.{unsupported[0]}."
+                    );
+                    continue;
+                }
+
                 var shortCutInfo = new ShortCutInfo(
                     attribute.KeyCodes,
                     () => method.Invoke(null, null)
@@ -114,10 +126,13 @@ namespace Arman.DevelopmentConsole
 
             foreach (var key in keyCodes)
             {
-                if (Input.GetKeyDown(key))
+                if (ShortCutKeyboard.WasPressedThisFrame(key))
                     atleastOneIsDown = true;
 
-                if (Input.GetKeyDown(key) == false && Input.GetKey(key) == false)
+                if (
+                    ShortCutKeyboard.WasPressedThisFrame(key) == false
+                    && ShortCutKeyboard.IsPressed(key) == false
+                )
                     return false;
             }
 
