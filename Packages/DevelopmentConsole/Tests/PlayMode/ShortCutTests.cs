@@ -1,3 +1,4 @@
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER && ARMAN_INPUT_SYSTEM
 using System;
 using System.Collections;
 using System.Text.RegularExpressions;
@@ -6,6 +7,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
+using UnityEngine.TestTools.Constraints;
+using Is = NUnit.Framework.Is;
 using Object = UnityEngine.Object;
 
 namespace Arman.DevelopmentConsole.Tests
@@ -176,6 +179,22 @@ namespace Arman.DevelopmentConsole.Tests
             }
         }
 
+        [Test]
+        public void PollingAKey_AllocatesNothing()
+        {
+            InputSystem.AddDevice<Keyboard>();
+            ShortCutKeyboard.IsPressed(KeyCode.G);
+
+            Assert.That(
+                () =>
+                {
+                    ShortCutKeyboard.WasPressedThisFrame(KeyCode.G);
+                    ShortCutKeyboard.IsPressed(KeyCode.G);
+                },
+                Is.Not.AllocatingGCMemory()
+            );
+        }
+
         private DevelopmentConsolePanel CreateConsole()
         {
             LogAssert.Expect(LogType.Error, new Regex("RunUnsupported.*Mouse0"));
@@ -199,3 +218,4 @@ namespace Arman.DevelopmentConsole.Tests
         }
     }
 }
+#endif

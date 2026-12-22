@@ -5,6 +5,7 @@
 using UnityEngine;
 #if USE_INPUT_SYSTEM
 using System;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 #endif
@@ -18,6 +19,9 @@ namespace Arman.DevelopmentConsole
     internal static class ShortCutKeyboard
     {
 #if USE_INPUT_SYSTEM
+        // Shortcuts are polled every frame, and finding a key by its name allocates.
+        private static readonly Dictionary<KeyCode, Key?> _keys = new Dictionary<KeyCode, Key?>();
+
         public static bool IsSupported(KeyCode keyCode)
         {
             return ToKey(keyCode) != null;
@@ -35,6 +39,16 @@ namespace Arman.DevelopmentConsole
 
         /// <summary>The key at the same place on a US keyboard, or null when there is none.</summary>
         public static Key? ToKey(KeyCode keyCode)
+        {
+            if (!_keys.TryGetValue(keyCode, out var key))
+            {
+                key = FindKey(keyCode);
+                _keys[keyCode] = key;
+            }
+            return key;
+        }
+
+        private static Key? FindKey(KeyCode keyCode)
         {
             // Key puts Digit0 after Digit9, so Alpha0 is not part of this range.
             if (keyCode >= KeyCode.Alpha1 && keyCode <= KeyCode.Alpha9)
@@ -78,10 +92,10 @@ namespace Arman.DevelopmentConsole
                     return Key.RightCtrl;
                 case KeyCode.AltGr:
                     return Key.RightAlt;
-                case KeyCode.LeftMeta:
+                case KeyCode.LeftCommand:
                 case KeyCode.LeftWindows:
                     return Key.LeftMeta;
-                case KeyCode.RightMeta:
+                case KeyCode.RightCommand:
                 case KeyCode.RightWindows:
                     return Key.RightMeta;
             }

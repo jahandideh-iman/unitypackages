@@ -75,5 +75,6 @@ package's Samples tab in the Package Manager.
   whether or not the panel is visible, and are not consumed — a combination that overlaps your gameplay
   input will trigger both. With the Input System, a `KeyCode` that has no keyboard key, such as a mouse
   button, logs an error and its shortcut is skipped, and letters follow their position on a US keyboard.
+  If the project processes input in `FixedUpdate`, one press can fire a shortcut more than once.
 - **`DevOptionAttribute` derives from Unity's `[Preserve]`**, so annotated methods survive managed
   code stripping in IL2CPP builds.
