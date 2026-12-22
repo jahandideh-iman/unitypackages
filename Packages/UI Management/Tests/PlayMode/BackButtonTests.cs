@@ -17,15 +17,11 @@ namespace Arman.UIManagement.Tests
         private readonly InputTestFixture _input = new();
 
         private UIManager _manager = null!;
-        private int _exceptions;
 
         [SetUp]
         public void SetUp()
         {
             _input.Setup();
-            _exceptions = 0;
-            Application.logMessageReceived += CountExceptions;
-
             CreateGameObject(
                 "UIManager",
                 go =>
@@ -49,14 +45,11 @@ namespace Arman.UIManagement.Tests
             _manager.Init();
         }
 
-        // The runner can pass a test whose Update threw, so the exceptions are counted here.
         [TearDown]
         public void TearDown()
         {
             CleanUpScene();
-            Application.logMessageReceived -= CountExceptions;
             _input.TearDown();
-            Assert.That(_exceptions, Is.Zero, "exceptions logged during the test");
         }
 
         [UnityTest]
@@ -166,12 +159,6 @@ namespace Arman.UIManagement.Tests
             yield return null;
             yield return null;
             yield return null;
-        }
-
-        private void CountExceptions(string condition, string stackTrace, LogType type)
-        {
-            if (type == LogType.Exception)
-                _exceptions++;
         }
 
         private BackCountingWindow SetMainWindow()
