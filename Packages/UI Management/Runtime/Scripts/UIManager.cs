@@ -29,10 +29,21 @@ namespace Arman.UIManagement
             new();
         private readonly HashSet<PopupWindow> _closingPopups = new();
         private Canvas _inputBlocker = null!;
+        private BackButton _backButton = null!;
 
         void Awake()
         {
             _canvas = GetComponent<Canvas>();
+        }
+
+        private void OnEnable()
+        {
+            _backButton = new BackButton();
+        }
+
+        private void OnDisable()
+        {
+            _backButton.Dispose();
         }
 
         public void Init()
@@ -60,10 +71,10 @@ namespace Arman.UIManagement
 
         void Update()
         {
-            if (IsTransitioning())
+            if (IsTransitioning() || _windowsStack.Count == 0)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (_backButton.WasPressedThisFrame())
                 CurrentFocusedWindow().OnBackButtonPressed();
         }
 
