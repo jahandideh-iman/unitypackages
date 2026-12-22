@@ -29,10 +29,22 @@ namespace Arman.UIManagement
             new();
         private readonly HashSet<PopupWindow> _closingPopups = new();
         private Canvas _inputBlocker = null!;
+        private BackButton? _backButton;
 
         void Awake()
         {
             _canvas = GetComponent<Canvas>();
+        }
+
+        private void OnEnable()
+        {
+            _backButton ??= new BackButton();
+        }
+
+        private void OnDisable()
+        {
+            _backButton?.Dispose();
+            _backButton = null;
         }
 
         public void Init()
@@ -60,10 +72,15 @@ namespace Arman.UIManagement
 
         void Update()
         {
-            if (IsTransitioning())
+            // Still null here when a subclass hides OnEnable with its own.
+            _backButton ??= new BackButton();
+
+            // Read even when it is ignored, so that the press does not count later.
+            var backPressed = _backButton.ConsumePress();
+            if (IsTransitioning() || _windowsStack.Count == 0)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (backPressed)
                 CurrentFocusedWindow().OnBackButtonPressed();
         }
 

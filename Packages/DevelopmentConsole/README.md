@@ -70,8 +70,11 @@ package's Samples tab in the Package Manager.
   groups with the same heading rather than one merged group.
 - **Argument prompts support `int`, `float` and `string` only.** Any other parameter type logs an
   error and passes `null`. Parsing is unguarded, so non-numeric text in a number field throws.
-- **Shortcuts are polled in `Update` via the legacy `Input` class.** They fire while the panel object
-  is active, whether or not the panel is visible, and are not consumed — a combination that overlaps
-  your gameplay input will trigger both. This does not work with the new Input System package.
+- **Shortcuts are polled in `Update`**, through the Input System when it is the project's only input
+  handling, and through the legacy `Input` class otherwise. They fire while the panel object is active,
+  whether or not the panel is visible, and are not consumed — a combination that overlaps your gameplay
+  input will trigger both. With the Input System, a `KeyCode` that has no keyboard key, such as a mouse
+  button, logs an error and its shortcut is skipped, and letters follow their position on a US keyboard.
+  If the project processes input in `FixedUpdate`, one press can fire a shortcut more than once.
 - **`DevOptionAttribute` derives from Unity's `[Preserve]`**, so annotated methods survive managed
   code stripping in IL2CPP builds.

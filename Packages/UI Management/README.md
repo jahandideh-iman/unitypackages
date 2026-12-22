@@ -146,8 +146,11 @@ ignored, and `IsTransitioning()` is `true`.
 - **Popup spacing comes from `SortingOffsetBetweenPopups`** on the manager. Leave it at 0 and popups
   will share a sorting order with the dimmer sitting one below — set it to a value larger than the
   depth of any single window's internal sorting.
-- **Escape is read through the legacy `Input` class** in `Update`, so this does not work with the new
-  Input System package as-is.
+- **Escape, which is also Android's Back button, works with either input setting.** With the Input System
+  as the project's only input handling, it is read from there. Otherwise, "Both" included, it is read
+  through the legacy `Input` class.
+- **On Android, keep predictive back off** (`PlayerSettings.Android.predictiveBackSupport`). With it on,
+  the system handles the back gesture and can close the game before `UIManager` sees it.
 - **`UIElement.Destroy()` destroys the component, not the GameObject.** It is not what `Close` uses.
   Prefer `uiManager.Close(window)`.
 - **`Panel` requires a background `Image` assigned** — `Awake` reads its alpha, and `SetAlpha` writes

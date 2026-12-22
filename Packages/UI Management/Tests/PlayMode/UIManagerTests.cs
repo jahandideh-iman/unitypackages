@@ -46,11 +46,6 @@ namespace Arman.UIManagement.Tests
                 }
             );
             _manager.Init();
-
-            // Update polls the legacy Input class, which throws when the project uses
-            // the Input System package. Escape handling is not under test, so keep
-            // Update from running across the frames the Close tests wait for.
-            _manager.enabled = false;
         }
 
         [TearDown]
