@@ -65,7 +65,7 @@ Exit `0` is a pass, `8` is a failed test, and `6` means nothing ran, usually a c
 
 **Interfaces:**
 
-- Produces: `internal sealed class BackButton : IDisposable` with `bool WasPressedThisFrame()`, in `Arman.UIManagement`.
+- Produces: `internal sealed class BackButton : IDisposable` with `bool ConsumePress()`, in `Arman.UIManagement`. It says whether Back was pressed since the last call, because the action's own `WasPressedThisFrame` stays true for several frames when input is processed less often than frames are rendered.
 
 - [ ] **Step 1: Commit the spec, this plan and the `docs/INDEX.md` row**
 
@@ -102,7 +102,7 @@ Expected: exit `8`. Every new test fails with an "Unhandled log message": `You a
 - Add the asmdef entries to `Arman.UIManagement.asmdef`.
 - Input System branch: `new InputAction("Back", InputActionType.Button, "<Keyboard>/escape")`, enabled in the constructor, disabled and disposed in `Dispose`. Do not use `Keyboard.current`; the spec says why, and the class needs a comment saying so.
 - Legacy branch: `Input.GetKeyDown(KeyCode.Escape)`, and an empty `Dispose`.
-- `UIManager` creates it in `OnEnable`, disposes it in `OnDisable`, and asks it in `Update`. `Update` also returns when `_windowsStack` is empty.
+- `UIManager` creates it in `OnEnable`, or in `Update` when a subclass hides `OnEnable` with its own, disposes it in `OnDisable`, and asks it in every `Update`, transitions included. `Update` also returns when `_windowsStack` is empty.
 
 - [ ] **Step 6: Stop switching the manager off in `UIManagerTests`**
 
