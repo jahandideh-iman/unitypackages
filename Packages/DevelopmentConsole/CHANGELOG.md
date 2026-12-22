@@ -5,6 +5,16 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-22
+
+### Added
+
+- Support for projects that use only the Input System: `[ShortCut]` combinations are read through it when it is the project's only input handling. A `KeyCode` it has no key for logs an error, and that shortcut is skipped. The Input System package stays optional, and other projects keep using the legacy `Input` class.
+
+### Fixed
+
+- A destroyed `DevelopmentConsolePanel` no longer keeps listening to Unity's log, where it went on invoking `OnErrorDetected`.
+
 ## [0.4.0] - 2026-12-22
 
 ### Changed

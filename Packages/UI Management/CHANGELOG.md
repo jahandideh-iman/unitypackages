@@ -5,6 +5,16 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-22
+
+### Added
+
+- Support for projects that use only the Input System: `UIManager` reads the back/Escape key through it when it is the project's only input handling. The Input System package stays optional, and other projects keep using the legacy `Input` class.
+
+### Fixed
+
+- Pressing back before `UIManager.SetMainWindow` was called no longer throws.
+
 ## [0.4.0] - 2026-11-01
 
 ### Removed
